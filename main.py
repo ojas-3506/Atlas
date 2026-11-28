@@ -1,5 +1,13 @@
 from fastapi import FastAPI
 from fastapi import HTTPException
+from datetime import date as DateType
+from pydantic import BaseModel 
+
+
+class RunCreate(BaseModel):
+    distance_km : float 
+    time_sec : int
+    date : DateType 
 
 app = FastAPI(
     title="Life API",
@@ -24,7 +32,7 @@ def pong():
     return {"ping" : "pong!"}
 
 @app.get("/api/v1/runs")
-def get_runs(minDistance : Optional[float] = None , limit :int = 10):
+def get_runs(minDistance : float | None , limit :int = 10):
     valid_runs = []
     if minDistance is None :
         minDistance = 0
@@ -50,7 +58,7 @@ def get_run_id(run_id:int):
     return run
 
 @app.post("/api/v1/runs")
-def create_run():
-    return{"message" : "endpoint reached"}
+def create_run(run : RunCreate):
+    return run
 
 
